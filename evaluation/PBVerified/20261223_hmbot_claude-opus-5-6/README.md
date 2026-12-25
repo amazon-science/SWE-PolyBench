@@ -1,6 +1,6 @@
-# HMigBot · Claude Opus 5.6
+# HMBot · Claude Opus 5.6
 
-**HMigBot resolved 295 of 382 tasks (77.23%) in our local evaluation on SWE-PolyBench Verified.**
+**HMBot resolved 295 of 382 tasks (77.23%) in our local evaluation on SWE-PolyBench Verified.**
 
 | Language | Resolved | Rate |
 |---|---:|---:|
@@ -18,9 +18,9 @@
 
 Mean file retrieval recall was 0.882, precision 0.776 and F1 0.773. We computed file metrics from the frozen predictions after grading. We did not compute node retrieval metrics.
 
-## How HMigBot works
+## How HMBot works
 
-HMigBot uses a single agent. It looks for earlier changes to related code, writes tests for the issue and checks that the proposed fix preserves existing behavior. Only the implementation patch goes to the evaluator.
+HMBot uses a single agent. It looks for earlier changes to related code, writes tests for the issue and checks that the proposed fix preserves existing behavior. Only the implementation patch goes to the evaluator.
 
 1. **Read the issue and trace the affected behavior.** The agent follows the code and looks at tests for related features. It can use path and content searches in Git history up to the task's base commit.
 2. **Design tests before editing the implementation.** The agent starts with the reported example and looks for related inputs, defaults and behavior that should stay unchanged. It runs the tests and checks failures against the issue and the project's conventions.
@@ -30,7 +30,7 @@ The prompt requests this order. In 381 of 382 trajectories, the first successful
 
 ## Execution and isolation
 
-All tasks used the same frozen harness and `claude-opus-5-6` at high effort. Claude Code ran in non-interactive mode with its built-in tools disabled. HMigBot exposed four tools to the model, `bash`, `view`, `edit` and `create`. Median elapsed time for the final workspaces was 298 seconds.
+All tasks used the same frozen harness and `claude-opus-5-6` at high effort. Claude Code ran in non-interactive mode with its built-in tools disabled. HMBot exposed four tools to the model, `bash`, `view`, `edit` and `create`. Median elapsed time for the final workspaces was 298 seconds.
 
 - The model received the issue, repository name, working directory and language. The harness withheld benchmark IDs, hints, reference patches, evaluation tests and scoring output. The agent worked in the repository at `/testbed` or `/app`.
 - Each workspace ran in a network-disabled container. The harness verified that HEAD matched the base commit, removed remotes and checked for later commits and unreachable objects. It masked package download caches and removed later copies of the same project found in 16 final workspaces. [Isolation records](isolation_audit.json) include the two interrupted workspaces as well.
@@ -54,4 +54,4 @@ After freezing the predictions, we compared changed lines outside test files usi
 - [Evaluation files](logs/) contain a result and file retrieval metrics for each task.
 - [Trajectories](trajs/) contain one chronological record per task, including tool inputs, captured results and recorded solver comments. Each record identifies the submitted patch by SHA-256. We omit transport metadata, opaque signatures, empty blocks and duplicate progress events. We redact personal details, credentials, machine-specific paths and terminal control codes from the traces. We normalize display whitespace in output. Commands with sensitive whitespace are marked as JSON strings.
 - [Run statistics](stats.json) summarize timing and patch similarity.
-- [Metadata](metadata.yaml) identifies the HMigBot leaderboard entry.
+- [Metadata](metadata.yaml) identifies the HMBot leaderboard entry.
